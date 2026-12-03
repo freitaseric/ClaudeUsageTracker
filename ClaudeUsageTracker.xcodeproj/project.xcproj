@@ -11,6 +11,101 @@
     ],
   },
   "files": [
+    {
+      "kind": "group",
+      "path": "App",
+      "children": [
+        { "path": "ClaudeUsageTrackerApp.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+      ],
+    }, {
+      "kind": "group",
+      "path": "Features",
+      "children": [
+        {
+          "kind": "group",
+          "path": "Usage",
+          "children": [
+            {
+              "kind": "group",
+              "path": "Models",
+              "children": [
+                { "path": "ClaudeUsageResponse.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "UsageSnapshot.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Views",
+              "children": [
+                { "path": "ContentView.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "UsageRow.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "UsageCountdown.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "UsageHistoryChart.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "MenuBarLabel.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Services",
+              "children": [
+                { "path": "UsageMonitor.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "ClaudeUsageJavaScript.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "ClaudeUsageResponseHandler.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "UsageRefreshScheduler.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "UsageAlert.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "UsageProjection.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "LoginItemService.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "GlobalHotKey.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "AppEnvironment.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+              ],
+            },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Authentication",
+          "children": [
+            {
+              "kind": "group",
+              "path": "Views",
+              "children": [
+                { "path": "ClaudeWebView.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Services",
+              "children": [
+                { "path": "ClaudeWebSession.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "CredentialManager.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "WeakScriptMessageHandler.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+              ],
+            },
+          ],
+        },
+      ],
+    }, {
+      "kind": "group",
+      "path": "Data",
+      "children": [
+        {
+          "kind": "group",
+          "path": "Persistence",
+          "children": [
+            { "path": "UsageRecordRepository.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+            { "path": "UsageRecord.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+          ],
+        },
+      ],
+    }, {
+      "kind": "group",
+      "path": "Infrastructure",
+      "children": [
+        {
+          "kind": "group",
+          "path": "ClaudeAPI",
+          "children": [
+            { "path": "ClaudeAPIService.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+          ],
+        },
+      ],
+    },
     { "kind": "folder", "path": "ClaudeUsageTracker", "target-membership": [ "ClaudeUsageTracker" ] },
     { "kind": "folder", "path": "ClaudeUsageTrackerTests", "target-membership": [ "ClaudeUsageTrackerTests" ] },
     { "kind": "folder", "path": "ClaudeUsageTrackerUITests", "target-membership": [ "ClaudeUsageTrackerUITests" ] },
@@ -44,7 +139,17 @@
         "DEVELOPMENT_TEAM": "D8Z5GPR44N",
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
+        "ENABLE_INCOMING_NETWORK_CONNECTIONS": "NO",
+        "ENABLE_OUTGOING_NETWORK_CONNECTIONS": "YES",
         "ENABLE_PREVIEWS": "YES",
+        "ENABLE_RESOURCE_ACCESS_AUDIO_INPUT": "NO",
+        "ENABLE_RESOURCE_ACCESS_BLUETOOTH": "NO",
+        "ENABLE_RESOURCE_ACCESS_CALENDARS": "NO",
+        "ENABLE_RESOURCE_ACCESS_CAMERA": "NO",
+        "ENABLE_RESOURCE_ACCESS_CONTACTS": "NO",
+        "ENABLE_RESOURCE_ACCESS_LOCATION": "NO",
+        "ENABLE_RESOURCE_ACCESS_PRINTING": "NO",
+        "ENABLE_RESOURCE_ACCESS_USB": "NO",
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_KEY_NSHumanReadableCopyright": "",

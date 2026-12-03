@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+
+# Swift
+.build/
+.swiftpm/
+
+# Generated
+*.dSYM
+*.ipa
+*.app
