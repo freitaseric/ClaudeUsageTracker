@@ -25,6 +25,17 @@ App de barra de menus para macOS que acompanha seus limites de uso do Claude: a 
 
 ## Instalação
 
+### Homebrew
+
+```bash
+brew tap freitaseric/claudeusagetracker https://github.com/freitaseric/ClaudeUsageTracker
+brew install --cask claude-usage-tracker
+```
+
+> O app não é notarizado pela Apple. O cask remove o atributo de quarentena na instalação para o Gatekeeper não bloquear a abertura; se preferir não fazer isso, compile a partir do código-fonte (abaixo).
+
+### A partir do código-fonte
+
 ```bash
 git clone https://github.com/freitaseric/ClaudeUsageTracker.git
 cd ClaudeUsageTracker

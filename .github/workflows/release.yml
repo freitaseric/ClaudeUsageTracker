@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Versão
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: Compilar (Release, assinatura ad-hoc)
+        run: >
+          xcodebuild -scheme ClaudeUsageTracker -configuration Release
+          -destination 'platform=macOS' -derivedDataPath build
+          CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGN_STYLE=Manual
+          MARKETING_VERSION="$VERSION" build -quiet
+
+      - name: Assinar ad-hoc e empacotar
+        run: |
+          APP=build/Build/Products/Release/ClaudeUsageTracker.app
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict "$APP"
+          ditto -c -k --keepParent "$APP" "ClaudeUsageTracker-$VERSION.zip"
+          echo "SHA=$(shasum -a 256 "ClaudeUsageTracker-$VERSION.zip" | cut -d' ' -f1)" >> "$GITHUB_ENV"
+
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" "ClaudeUsageTracker-$VERSION.zip"
+          --title "$GITHUB_REF_NAME" --generate-notes
+
+      - name: Atualizar o cask
+        run: |
+          sed -i '' -E "s/^(  version \").*(\")/\1$VERSION\2/; s/^(  sha256 \").*(\")/\1$SHA\2/" Casks/claude-usage-tracker.rb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/claude-usage-tracker.rb
+          git commit -m "Atualiza o cask para $GITHUB_REF_NAME"
+          git push origin HEAD:main
