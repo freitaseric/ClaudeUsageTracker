@@ -4,7 +4,7 @@ App de barra de menus para macOS que acompanha seus limites de uso do Claude: a 
 
 > **Aviso:** projeto independente e não oficial, sem vínculo com a Anthropic. "Claude" é marca da Anthropic. O app lê os dados da sua própria conta em `claude.ai`; se o formato dessa página ou API mudar, ele pode deixar de funcionar.
 
-🌐 Site do projeto: [`docs/`](docs/index.html) (pode ser publicado via GitHub Pages)
+🌐 Site do projeto: <https://freitaseric.github.io/ClaudeUsageTracker/> (fonte em [`docs/`](docs))
 
 ## Recursos
 
