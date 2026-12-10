@@ -15,3 +15,6 @@ xcuserdata/
 *.dSYM
 *.ipa
 *.app
+# Local tooling
+.claude/
+buildServer.json
