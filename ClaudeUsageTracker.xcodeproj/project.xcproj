@@ -5,9 +5,10 @@
     "Release",
   ],
   "localizations": {
-    "development": "en",
+    "development": "pt-BR",
     "supported": [
-      "Base",
+      "pt-BR",
+      "en",
     ],
   },
   "files": [
@@ -41,6 +42,7 @@
                 { "path": "UsageCountdown.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
                 { "path": "UsageHistoryChart.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
                 { "path": "MenuBarLabel.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "UsageTheme.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
               ],
             }, {
               "kind": "group",
@@ -54,6 +56,7 @@
                 { "path": "UsageProjection.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
                 { "path": "LoginItemService.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
                 { "path": "GlobalHotKey.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+                { "path": "StatusItemContextMenu.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
                 { "path": "AppEnvironment.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
               ],
             },
@@ -77,6 +80,43 @@
                 { "path": "WeakScriptMessageHandler.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
               ],
             },
+          ],
+        },
+      ],
+    }, {
+      "kind": "group",
+      "path": "Core",
+      "children": [
+        {
+          "kind": "group",
+          "path": "Localization",
+          "children": [
+            { "path": "L10n.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+          ],
+        },
+      ],
+    }, {
+      "kind": "group",
+      "path": "Features/Settings",
+      "children": [
+        {
+          "kind": "group",
+          "path": "Models",
+          "children": [
+            { "path": "KeyboardShortcut.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Services",
+          "children": [
+            { "path": "AppSettings.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Views",
+          "children": [
+            { "path": "SettingsView.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
+            { "path": "ShortcutRecorder.swift", "target-membership": [ "ClaudeUsageTracker/compile-sources" ] },
           ],
         },
       ],

@@ -4,6 +4,8 @@ import Testing
 
 @Suite("UsageProjection")
 struct UsageProjectionTests {
+    init() { UserDefaults.standard.set("pt-BR", forKey: L10n.languageKey) }
+
     private let t0 = Date(timeIntervalSince1970: 1_800_000_000)
 
     private func points(_ values: [Double], every seconds: TimeInterval = 600) -> [(date: Date, value: Double)] {

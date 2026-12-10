@@ -4,6 +4,8 @@ import Testing
 
 @Suite("CountdownSchedule e rótulo da barra de menus")
 struct CountdownScheduleTests {
+    init() { UserDefaults.standard.set("pt-BR", forKey: L10n.languageKey) }
+
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
 
     @Test func missingOrExpiredDateHasSingleEntry() {

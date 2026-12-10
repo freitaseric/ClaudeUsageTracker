@@ -34,7 +34,8 @@ final class UsageMonitor: ObservableObject {
 
     static let historyRetention: TimeInterval = 7 * 86_400
 
-    private let refreshScheduler = UsageRefreshScheduler()
+    private var refreshScheduler = UsageRefreshScheduler()
+    private var isAutoRefreshing = false
     private var repository: UsageRecordRepository?
 
     func configurePersistence(context: ModelContext) {
@@ -64,8 +65,10 @@ final class UsageMonitor: ObservableObject {
 
         appendToHistory(snapshot)
 
-        for alert in UsageAlertPolicy.alerts(previous: previous, current: snapshot) {
-            notifier?.deliver(alert)
+        if AppSettings.shared.notificationsEnabled {
+            for alert in UsageAlertPolicy.alerts(previous: previous, current: snapshot) {
+                notifier?.deliver(alert)
+            }
         }
 
         guard let repository else {
@@ -120,13 +123,24 @@ final class UsageMonitor: ObservableObject {
         needsLogin = true
     }
 
+    /// Altera o intervalo de atualização automática (reinicia o agendador se já estiver ativo).
+    func setRefreshInterval(_ interval: TimeInterval) {
+        refreshScheduler.stop()
+        refreshScheduler = UsageRefreshScheduler(interval: interval)
+        if isAutoRefreshing {
+            startAutomaticRefresh()
+        }
+    }
+
     func startAutomaticRefresh() {
+        isAutoRefreshing = true
         refreshScheduler.start { [weak self] in
             self?.requestRefresh()
         }
     }
 
     func stopAutomaticRefresh() {
+        isAutoRefreshing = false
         refreshScheduler.stop()
     }
 }

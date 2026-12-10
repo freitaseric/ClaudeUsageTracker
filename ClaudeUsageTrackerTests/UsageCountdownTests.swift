@@ -4,6 +4,8 @@ import Testing
 
 @Suite("UsageCountdown")
 struct UsageCountdownTests {
+    init() { UserDefaults.standard.set("pt-BR", forKey: L10n.languageKey) }
+
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
 
     private func text(after seconds: TimeInterval) -> String {

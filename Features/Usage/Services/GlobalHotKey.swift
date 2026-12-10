@@ -1,7 +1,7 @@
 import AppKit
 import Carbon.HIToolbox
 
-/// Atalho global (⌃⌥⌘U) que abre/fecha o painel da barra de menus.
+/// Atalho global configurável que abre/fecha o painel da barra de menus.
 @MainActor
 enum GlobalHotKey {
     private static var hotKeyRef: EventHotKeyRef?
@@ -9,7 +9,7 @@ enum GlobalHotKey {
     private static var action: (@MainActor () -> Void)?
 
     static func register(action: @escaping @MainActor () -> Void) {
-        guard hotKeyRef == nil else {
+        guard handlerRef == nil else {
             return
         }
         Self.action = action
@@ -30,10 +30,22 @@ enum GlobalHotKey {
             nil,
             &handlerRef
         )
+    }
+
+    /// Ativa o atalho informado (ou o desativa com `nil`), substituindo o anterior.
+    static func update(shortcut: HotKeyShortcut?) {
+        if let hotKeyRef {
+            UnregisterEventHotKey(hotKeyRef)
+            self.hotKeyRef = nil
+        }
+
+        guard let shortcut else {
+            return
+        }
 
         RegisterEventHotKey(
-            UInt32(kVK_ANSI_U),
-            UInt32(controlKey | optionKey | cmdKey),
+            shortcut.keyCode,
+            shortcut.modifiers,
             EventHotKeyID(signature: OSType(0x4355_5452), id: 1),
             GetApplicationEventTarget(),
             0,

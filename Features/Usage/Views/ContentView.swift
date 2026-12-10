@@ -5,20 +5,21 @@ import SwiftUI
 struct ContentView: View {
     @EnvironmentObject private var monitor: UsageMonitor
     @Environment(\.openWindow) private var openWindow
+    @ObservedObject private var settings = AppSettings.shared
     @State private var launchAtLogin = LoginItemService.isEnabled
 
     private var connectionText: String {
         switch monitor.connectionStatus {
         case .error where monitor.needsLogin:
-            "Sessão expirada"
+            L10n.string("Sessão expirada")
         case .waiting:
-            "Aguardando"
+            L10n.string("Aguardando")
         case .updating:
-            "Atualizando"
+            L10n.string("Atualizando")
         case .connected:
-            "Conectado"
+            L10n.string("Conectado")
         case .error:
-            "Erro na conexão"
+            L10n.string("Erro na conexão")
         }
     }
 
@@ -27,11 +28,11 @@ struct ContentView: View {
         case .waiting:
             .gray
         case .updating:
-            .orange
+            UsageTheme.tierWarn
         case .connected:
-            .green
+            UsageTheme.tierOK
         case .error:
-            .red
+            UsageTheme.tierCritical
         }
     }
     
@@ -57,23 +58,35 @@ struct ContentView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 16) {
 
             // Cabeçalho
-            HStack {
+            HStack(spacing: 8) {
                 Image(systemName: "sparkles")
-                    .foregroundStyle(.orange)
+                    .font(.system(size: 17))
+                    .foregroundStyle(UsageTheme.brandSpark)
 
                 Text("Claude Usage")
-                    .font(.headline)
+                    .font(UsageTheme.bodyFont)
+                    .fontWeight(.semibold)
 
                 Spacer()
+
+                Button {
+                    NSApp.activate()
+                    openWindow(id: "settings")
+                } label: {
+                    Image(systemName: "gearshape")
+                        .foregroundStyle(UsageTheme.inkMuted)
+                }
+                .buttonStyle(.glass)
+                .help("Ajustes")
 
                 Button {
                     monitor.requestRefresh()
                 } label: {
                     Image(systemName: "arrow.clockwise")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(UsageTheme.inkMuted)
                 }
                 .buttonStyle(.glass)
                 .help("Atualizar dados")
@@ -84,32 +97,33 @@ struct ContentView: View {
             // Última atualização
             HStack {
                 Text("Última atualização")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(UsageTheme.inkMuted)
 
                 Spacer()
 
                 Text(
                     monitor.lastUpdatedAt?.formatted(
-                        date: .omitted,
-                        time: .shortened
-                    ) ?? "Aguardando"
+                        Date.FormatStyle(date: .omitted, time: .shortened)
+                            .locale(settings.locale)
+                    ) ?? L10n.string("Aguardando")
                 )
+                .fontWeight(.medium)
                 .monospacedDigit()
             }
-            .font(.caption)
+            .font(UsageTheme.smallFont)
 
             // Indicadores de utilização
             if let snapshot = monitor.snapshot {
-                VStack(alignment: .leading, spacing: 22) {
+                VStack(alignment: .leading, spacing: 20) {
                     UsageRow(
-                        title: "Sessão atual",
+                        title: L10n.string("Sessão atual"),
                         percentage: snapshot.sessionPercentage,
                         resetsAt: snapshot.sessionResetsAt,
                         projection: sessionProjection(for: snapshot)
                     )
 
                     UsageRow(
-                        title: "Esta semana",
+                        title: L10n.string("Esta semana"),
                         percentage: snapshot.weeklyPercentage,
                         resetsAt: snapshot.weeklyResetsAt,
                         projection: weeklyProjection(for: snapshot)
@@ -117,39 +131,49 @@ struct ContentView: View {
 
                     if recentSessionSamples.count >= 2 {
                         UsageHistoryChart(samples: recentSessionSamples)
+                            .padding(.top, 4)
                     }
                 }
             }
 
             if monitor.needsLogin {
-                Label(
-                    "Sua sessão no Claude expirou. Entre novamente para continuar atualizando.",
-                    systemImage: "exclamationmark.triangle.fill"
-                )
-                .font(.caption)
-                .foregroundStyle(.orange)
-                .fixedSize(horizontal: false, vertical: true)
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .font(.system(size: 14))
+
+                    Text("Sua sessão no Claude expirou. Entre novamente para continuar atualizando.")
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .font(UsageTheme.smallFont)
+                .foregroundStyle(UsageTheme.warnInk)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(UsageTheme.tierWarn.opacity(0.12), in: .rect(cornerRadius: 8))
             }
 
             // Conexão
             Button {
+                NSApp.activate()
                 openWindow(id: "claude-login")
             } label: {
                 Label(
                     "Conectar Claude",
                     systemImage: "person.crop.circle.badge.checkmark"
                 )
+                .font(UsageTheme.bodyFont)
+                .fontWeight(.medium)
                 .frame(maxWidth: .infinity)
             }
             .buttonStyle(.glassProminent)
-            .tint(monitor.needsLogin ? .orange : nil)
+            .tint(monitor.needsLogin ? Color(light: 0xC2590A, dark: 0xC2590A) : UsageTheme.accent)
 
             Divider()
 
             Toggle("Iniciar no login", isOn: $launchAtLogin)
                 .toggleStyle(.switch)
                 .controlSize(.mini)
-                .font(.caption)
+                .font(UsageTheme.smallFont)
                 .onChange(of: launchAtLogin) { _, enabled in
                     if !LoginItemService.setEnabled(enabled) {
                         launchAtLogin = LoginItemService.isEnabled
@@ -159,7 +183,6 @@ struct ContentView: View {
             // Rodapé
             HStack {
                 Text("Claude Pro")
-                    .foregroundStyle(.secondary)
 
                 Spacer()
 
@@ -168,11 +191,13 @@ struct ContentView: View {
                     .frame(width: 7, height: 7)
 
                 Text(connectionText)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
             }
+            .font(UsageTheme.smallFont)
+            .foregroundStyle(UsageTheme.inkMuted)
         }
         .padding(20)
         .frame(width: 320)
+        .environment(\.locale, settings.locale)
+        .id(settings.language)
     }
 }

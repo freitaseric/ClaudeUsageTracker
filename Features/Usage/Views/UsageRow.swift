@@ -13,49 +13,61 @@ struct UsageRow: View {
     let resetsAt: Date?
     var projection: String?
 
-    private var progressColor: Color {
-        switch percentage {
-        case 0 ..< 70:
-            .green
-        case 70 ..< 90:
-            .orange
-        default:
-            .red
-        }
-    }
-
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 Text(title)
-                    .font(.subheadline)
+                    .font(UsageTheme.bodyFont)
                     .fontWeight(.medium)
 
                 Spacer()
 
                 Text("\(percentage)%")
-                    .font(.title2)
-                    .fontWeight(.semibold)
+                    .font(UsageTheme.metricFont)
                     .monospacedDigit()
+                    .tracking(-0.7)
                     .contentTransition(.numericText())
             }
 
-            ProgressView(
-                value: Double(min(max(percentage, 0), 100)),
-                total: 100
-            )
-            .tint(progressColor)
-            .scaleEffect(x: 1, y: 1.3, anchor: .center)
+            UsageProgressBar(percentage: percentage)
 
-            UsageCountdown(resetsAt: resetsAt)
+            VStack(alignment: .leading, spacing: 2) {
+                UsageCountdown(resetsAt: resetsAt)
 
-            if let projection {
-                Text(projection)
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                if let projection {
+                    Text(projection)
+                        .font(UsageTheme.smallFont)
+                        .foregroundStyle(UsageTheme.inkSubtle)
+                        .monospacedDigit()
+                }
             }
         }
         .animation(.smooth(duration: 0.25), value: percentage)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// Barra de progresso em cápsula (7 pt) com cor por limiar.
+struct UsageProgressBar: View {
+    let percentage: Int
+
+    private var fraction: Double {
+        Double(min(max(percentage, 0), 100)) / 100
+    }
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack(alignment: .leading) {
+                Capsule()
+                    .fill(UsageTheme.track)
+
+                Capsule()
+                    .fill(UsageTheme.tier(for: percentage))
+                    .frame(width: proxy.size.width * fraction)
+            }
+        }
+        .frame(height: 7)
+        .accessibilityElement()
+        .accessibilityValue("\(percentage)%")
     }
 }

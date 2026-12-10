@@ -71,7 +71,7 @@ enum UsageProjection {
     }
 
     static func text(eta: TimeInterval) -> String {
-        "No ritmo atual, atinge o limite em ~" + UsageCountdown.duration(eta)
+        L10n.format("No ritmo atual, atinge o limite em ~%@", UsageCountdown.duration(eta))
     }
 
     /// Amostras da janela atual do limite (a partir do último reinício).

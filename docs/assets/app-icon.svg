@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="squircle-bg" x1="64" y1="36" x2="448" y2="476" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E59876"/>
+      <stop offset="48%" stop-color="#C86843"/>
+      <stop offset="100%" stop-color="#A64622"/>
+    </linearGradient>
+    <radialGradient id="squircle-highlight" cx="50%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="arc-shadow" x="15%" y="15%" width="70%" height="70%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#5B1F0B" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#squircle-bg)"/>
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#squircle-highlight)"/>
+  <rect x="30" y="30" width="452" height="452" rx="106" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="3"/>
+
+  <!-- Background muted track arc -->
+  <path d="M 164 338 A 128 128 0 1 1 348 338" stroke="#FBF7F2" stroke-opacity="0.26" stroke-width="34" stroke-linecap="round"/>
+
+  <!-- Active ~70% cream gauge arc -->
+  <path d="M 164 338 A 128 128 0 1 1 368 194" stroke="#FCF8F3" stroke-width="34" stroke-linecap="round" filter="url(#arc-shadow)"/>
+
+  <!-- Tip dot inside arc end -->
+  <circle cx="368" cy="194" r="9.5" fill="#D56C43"/>
+
+  <!-- Three rounded vertical bars inside gauge -->
+  <rect x="188" y="264" width="28" height="60" rx="14" fill="#FCF8F3"/>
+  <rect x="242" y="216" width="28" height="108" rx="14" fill="#FCF8F3"/>
+  <rect x="296" y="242" width="28" height="82" rx="14" fill="#FCF8F3"/>
+</svg>

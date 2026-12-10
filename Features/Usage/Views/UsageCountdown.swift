@@ -7,22 +7,22 @@ struct UsageCountdown: View {
     /// Formata o tempo restante. Recebe `now` para permitir testes determinísticos.
     nonisolated static func text(resetsAt: Date?, now: Date) -> String {
         guard let resetsAt else {
-            return "Reinicialização indisponível"
+            return L10n.string("Reinicialização indisponível")
         }
 
         let remaining = resetsAt.timeIntervalSince(now)
         guard remaining > 0 else {
-            return "Aguardando atualização"
+            return L10n.string("Aguardando atualização")
         }
 
-        return "Reinicia em " + duration(remaining)
+        return L10n.format("Reinicia em %@", duration(remaining))
     }
 
     /// Duração compacta: "5d 12h", "4h 32min", "42min" ou "menos de 1min".
     nonisolated static func duration(_ interval: TimeInterval) -> String {
         let totalMinutes = Int(max(interval, 0) / 60)
         guard totalMinutes >= 1 else {
-            return "menos de 1min"
+            return L10n.string("menos de 1min")
         }
 
         let days = totalMinutes / (24 * 60)
@@ -41,8 +41,8 @@ struct UsageCountdown: View {
     var body: some View {
         TimelineView(CountdownSchedule(resetsAt: resetsAt)) { context in
             Text(Self.text(resetsAt: resetsAt, now: context.date))
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                .font(UsageTheme.smallFont)
+                .foregroundStyle(UsageTheme.inkMuted)
                 .monospacedDigit()
         }
     }

@@ -1,5 +1,26 @@
+import Combine
 import SwiftData
 import SwiftUI
+
+/// Aplica as preferências que dependem de efeitos colaterais (atalho global, intervalo de atualização).
+@MainActor
+private final class SettingsBinder {
+    private var cancellables: Set<AnyCancellable> = []
+
+    init(settings: AppSettings, monitor: UsageMonitor) {
+        settings.$hotKeyEnabled
+            .combineLatest(settings.$hotKeyShortcut)
+            .sink { enabled, shortcut in
+                GlobalHotKey.update(shortcut: enabled ? shortcut : nil)
+            }
+            .store(in: &cancellables)
+
+        settings.$refreshInterval
+            .removeDuplicates()
+            .sink { monitor.setRefreshInterval($0) }
+            .store(in: &cancellables)
+    }
+}
 
 @main
 struct ClaudeUsageTrackerApp: App {
@@ -7,6 +28,9 @@ struct ClaudeUsageTrackerApp: App {
 
     @StateObject private var monitor: UsageMonitor
     @StateObject private var webSession: ClaudeWebSession
+    @StateObject private var settings = AppSettings.shared
+
+    private let settingsBinder: SettingsBinder?
 
     init() {
         let schema = Schema([
@@ -48,6 +72,7 @@ struct ClaudeUsageTrackerApp: App {
         )
 
         if AppEnvironment.isUITesting {
+            settingsBinder = nil
             monitor.useStubbedSnapshot(
                 UsageSnapshot(
                     sessionPercentage: 42,
@@ -64,7 +89,9 @@ struct ClaudeUsageTrackerApp: App {
             GlobalHotKey.register {
                 MenuBarPanelOpener.toggle()
             }
+            StatusItemContextMenu.install()
 
+            settingsBinder = SettingsBinder(settings: .shared, monitor: monitor)
             monitor.startAutomaticRefresh()
         }
     }
@@ -73,6 +100,7 @@ struct ClaudeUsageTrackerApp: App {
         MenuBarExtra {
             ContentView()
                 .environmentObject(monitor)
+                .environmentObject(settings)
         } label: {
             MenuBarLabel(monitor: monitor)
         }
@@ -85,7 +113,17 @@ struct ClaudeUsageTrackerApp: App {
                     minWidth: 900,
                     minHeight: 650
                 )
+                .navigationTitle(L10n.string("Conectar Claude"))
         }
+        .modelContainer(modelContainer)
+
+        Window("Ajustes", id: "settings") {
+            SettingsView()
+                .environmentObject(settings)
+                .environment(\.locale, settings.locale)
+                .id(settings.language)
+        }
+        .windowResizability(.contentSize)
         .modelContainer(modelContainer)
     }
 }

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="text-scale" content="scale">
+  <title>Claude Usage para macOS</title>
+  <meta name="description" content="Monitore janelas de cinco horas e limites semanais do Claude direto na barra de menus do macOS, com projeção por regressão linear e alertas nativos.">
+  <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer crossorigin="anonymous" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-lockup" aria-label="Claude Usage, início">
+        <img src="./assets/app-icon.svg" alt="" width="30" height="30" class="brand-icon">
+        <span class="brand-name">Claude Usage</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#simulador">Simulador</a>
+        <a href="#ritmo">Ritmo</a>
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="#perguntas">Perguntas</a>
+      </nav>
+
+      <div class="header-actions">
+        <fieldset class="segmented-control theme-switcher" aria-label="Tema da página">
+          <legend class="visually-hidden">Tema da página</legend>
+          <label>
+            <input type="radio" name="theme-mode" value="auto" checked>
+            <span>Auto</span>
+          </label>
+          <label>
+            <input type="radio" name="theme-mode" value="light">
+            <span>Claro</span>
+          </label>
+          <label>
+            <input type="radio" name="theme-mode" value="dark">
+            <span>Escuro</span>
+          </label>
+        </fieldset>
+
+        <button type="button" class="nav-cta" commandfor="download-dialog" command="show-modal">Baixar</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-stage" id="simulador">
+      <canvas id="hero-aurora" class="hero-aurora" aria-hidden="true"></canvas>
+
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span class="word-reveal" style="--word-index: 0">Domine</span>
+          <span class="word-reveal" style="--word-index: 1">cada</span>
+          <span class="word-reveal" style="--word-index: 2">janela</span>
+          <span class="word-reveal" style="--word-index: 3">do</span>
+          <span class="word-reveal" style="--word-index: 4">Claude</span>
+          <span class="inline-gauge-token" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="inline-gauge-svg">
+              <circle cx="32" cy="32" r="24" class="inline-gauge-track"></circle>
+              <circle cx="32" cy="32" r="24" class="inline-gauge-arc" id="hero-inline-arc"></circle>
+            </svg>
+            <span class="inline-gauge-value" id="hero-inline-pct">42%</span>
+          </span>
+          <span class="word-reveal" style="--word-index: 5">direto</span>
+          <span class="word-reveal" style="--word-index: 6">na</span>
+          <span class="word-reveal" style="--word-index: 7">barra</span>
+          <span class="word-reveal" style="--word-index: 8">de</span>
+          <span class="word-reveal" style="--word-index: 9">menus</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Monitore limites de cinco horas e semanais, preveja picos por regressão linear e receba alertas nativos no seu Mac.
+        </p>
+
+        <div class="hero-action">
+          <button type="button" class="cta-primary" commandfor="download-dialog" command="show-modal">Baixar para macOS</button>
+        </div>
+      </div>
+
+      <div class="macos-stage-shell">
+        <div class="macos-desktop" id="macos-desktop">
+          <img src="./assets/macos-wallpaper.svg" alt="" class="desktop-wallpaper" aria-hidden="true">
+
+          <div class="macos-menubar">
+            <div class="menubar-left">
+              <span class="apple-mark" aria-hidden="true">
+                <svg viewBox="0 0 18 22" width="13" height="16" fill="currentColor">
+                  <path d="M14.6 11.7c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-2-.9-3.2-.9-1.7 0-3.2 1-4 2.5-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2 0 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.3.9-1.4 1.3-2.7 1.3-2.8 0 0-2.7-1-2.7-4.1zM12.2 4.6c.7-.8 1.1-2 1-3.1-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.5 2.9-1.4z"/>
+                </svg>
+              </span>
+              <span class="menubar-app-title">Claude Usage</span>
+              <span class="menubar-muted">Arquivo</span>
+              <span class="menubar-muted">Visualizar</span>
+              <span class="menubar-muted">Janela</span>
+            </div>
+
+            <div class="menubar-right">
+              <button
+                type="button"
+                class="status-item-trigger"
+                id="status-item-trigger"
+                aria-expanded="true"
+                aria-controls="sim-popover"
+                title="Clique esquerdo alterna o painel, clique direito abre o menu de contexto"
+              >
+                <svg viewBox="0 0 18 16" width="15" height="14" fill="currentColor" aria-hidden="true">
+                  <rect x="1.5" y="7" width="3.5" height="7" rx="1.2"/>
+                  <rect x="7" y="2.5" width="3.5" height="11.5" rx="1.2"/>
+                  <rect x="12.5" y="5" width="3.5" height="9" rx="1.2"/>
+                </svg>
+                <span class="status-item-pct" id="menubar-pct">42%</span>
+              </button>
+              <span class="menubar-clock" id="menubar-clock">Qui 13:18</span>
+            </div>
+          </div>
+
+          <div class="macos-toast" id="macos-toast" role="status" aria-live="polite" hidden>
+            <img src="./assets/app-icon.svg" alt="" width="34" height="34" class="toast-icon">
+            <div class="toast-body">
+              <strong id="toast-title">Limite em 80%</strong>
+              <span id="toast-message">A sessão atual atingiu 80% de utilização.</span>
+            </div>
+          </div>
+
+          <ul class="macos-context-menu" id="macos-context-menu" role="menu" hidden>
+            <li role="none"><button type="button" role="menuitem" data-ctx="toggle"><span data-ctx-label="open">Abrir painel</span></button></li>
+            <li role="none"><button type="button" role="menuitem" data-ctx="refresh"><span data-ctx-label="refresh">Atualizar agora</span></button></li>
+            <li role="separator" class="ctx-separator"></li>
+            <li role="none"><button type="button" role="menuitem" data-ctx="connect"><span data-ctx-label="connect">Conectar Claude</span></button></li>
+            <li role="none"><button type="button" role="menuitem" data-ctx="settings"><span data-ctx-label="settings">Ajustes…</span><span class="ctx-shortcut">⌘,</span></button></li>
+            <li role="separator" class="ctx-separator"></li>
+            <li role="none"><button type="button" role="menuitem" data-ctx="quit"><span data-ctx-label="quit">Sair do Claude Usage</span><span class="ctx-shortcut">⌘Q</span></button></li>
+          </ul>
+
+          <div class="stage-grid">
+            <div class="sim-controls-panel">
+              <div class="control-block">
+                <span class="control-title">Simular cenário real</span>
+                <fieldset class="segmented-control scenario-picker">
+                  <legend class="visually-hidden">Cenário de utilização</legend>
+                  <label>
+                    <input type="radio" name="sim-scenario" value="light" checked>
+                    <span>Fluxo leve</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="sim-scenario" value="intense">
+                    <span>Ritmo intenso</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="sim-scenario" value="critical">
+                    <span>Limite crítico</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="sim-scenario" value="expired">
+                    <span>Sessão expirada</span>
+                  </label>
+                </fieldset>
+              </div>
+
+              <div class="control-block">
+                <div class="slider-header">
+                  <label for="session-slider" class="control-title">Consumo da sessão atual</label>
+                  <output for="session-slider" id="slider-output" class="slider-output">42%</output>
+                </div>
+                <input type="range" id="session-slider" class="usage-range" min="4" max="100" value="42">
+                <p class="control-hint">Arraste além de 80% ou 95% para disparar a notificação nativa do macOS, ou reduza abaixo de 20% para simular reinício.</p>
+              </div>
+
+              <div class="control-row-split">
+                <div class="control-block">
+                  <span class="control-title">Idioma instantâneo</span>
+                  <fieldset class="segmented-control lang-picker">
+                    <legend class="visually-hidden">Idioma do painel</legend>
+                    <label>
+                      <input type="radio" name="sim-lang" value="pt" checked>
+                      <span>Português</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="sim-lang" value="en">
+                      <span>English</span>
+                    </label>
+                  </fieldset>
+                </div>
+
+                <label class="switch-control">
+                  <span class="control-title">Mostrar % na barra</span>
+                  <input type="checkbox" switch id="toggle-menubar-pct" checked>
+                </label>
+              </div>
+
+              <p class="context-tip">Dica: clique com o botão direito no ícone 42% da barra superior para abrir o menu nativo.</p>
+            </div>
+
+            <aside class="sim-popover-wrap" id="sim-popover" aria-label="Simulação interativa do painel Claude Usage">
+              <div class="usage-popover">
+                <div class="popover-header">
+                  <div class="popover-brand">
+                    <svg class="spark-icon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                      <path d="M10 2l1.6 4.4L16 8l-4.4 1.6L10 14l-1.6-4.4L4 8l4.4-1.6L10 2zm8 10l.9 2.5 2.5.9-2.5.9L18 19l-.9-2.5-2.5-.9 2.5-.9L18 12z"/>
+                    </svg>
+                    <span class="popover-title">Claude Usage</span>
+                  </div>
+                  <div class="popover-toolbar">
+                    <button type="button" class="glass-icon-btn" id="sim-settings-btn" title="Ajustes">
+                      <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <circle cx="10" cy="10" r="2.7"/>
+                        <path d="M10 2.6v2m0 10.8v2M4.8 4.8l1.4 1.4m7.6 7.6l1.4 1.4M2.6 10h2m10.8 0h2M4.8 15.2l1.4-1.4m7.6-7.6l1.4-1.4" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+                    <button type="button" class="glass-icon-btn" id="sim-refresh-btn" title="Atualizar dados">
+                      <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                        <path d="M15.8 8.2A6.2 6.2 0 1 0 15 13.8" stroke-linecap="round"/>
+                        <path d="M16.2 4.5v3.8h-3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <hr class="popover-divider">
+
+                <div class="updated-row">
+                  <span id="pop-updated-label">Última atualização</span>
+                  <span class="updated-time" id="pop-updated-time">13:18</span>
+                </div>
+
+                <div class="usage-metrics-group">
+                  <div class="usage-metric">
+                    <div class="metric-head">
+                      <span class="metric-label" id="pop-session-label">Sessão atual</span>
+                      <span class="metric-value" id="pop-session-pct">42%</span>
+                    </div>
+                    <div class="capsule-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" id="pop-session-bar-wrap">
+                      <div class="capsule-fill" id="pop-session-fill"></div>
+                    </div>
+                    <div class="metric-meta">
+                      <span class="metric-countdown" id="pop-session-reset">Reinicia em 3h 18min</span>
+                      <span class="metric-projection" id="pop-session-eta" hidden>No ritmo atual, atinge o limite em ~1h 42min</span>
+                    </div>
+                  </div>
+
+                  <div class="usage-metric">
+                    <div class="metric-head">
+                      <span class="metric-label" id="pop-weekly-label">Esta semana</span>
+                      <span class="metric-value" id="pop-weekly-pct">68%</span>
+                    </div>
+                    <div class="capsule-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" id="pop-weekly-bar-wrap">
+                      <div class="capsule-fill" id="pop-weekly-fill"></div>
+                    </div>
+                    <div class="metric-meta">
+                      <span class="metric-countdown" id="pop-weekly-reset">Reinicia em 3d 14h</span>
+                      <span class="metric-projection" id="pop-weekly-eta" hidden>No ritmo atual, atinge o limite em ~1d 6h</span>
+                    </div>
+                  </div>
+
+                  <div class="mini-chart-wrap" aria-label="Histórico de utilização da sessão nas últimas 24 horas">
+                    <svg viewBox="0 0 280 104" class="mini-chart-svg" id="sim-mini-chart">
+                      <defs>
+                        <linearGradient id="mini-area-grad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="var(--brand-spark)" stop-opacity="0.26"/>
+                          <stop offset="100%" stop-color="var(--brand-spark)" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <line x1="0" y1="12" x2="232" y2="12" class="chart-grid-line"/>
+                      <line x1="0" y1="44" x2="232" y2="44" class="chart-grid-line chart-grid-dashed"/>
+                      <line x1="0" y1="76" x2="232" y2="76" class="chart-grid-line"/>
+                      <path id="sim-chart-area" class="chart-area-path" d=""></path>
+                      <path id="sim-chart-line" class="chart-line-path" d=""></path>
+                      <circle id="sim-chart-dot" class="chart-dot" cx="232" cy="48" r="3.5"></circle>
+                      <text x="239" y="16" class="chart-axis-text">100%</text>
+                      <text x="239" y="48" class="chart-axis-text">50%</text>
+                      <text x="239" y="80" class="chart-axis-text">0%</text>
+                      <text x="2" y="99" class="chart-axis-text">-18h</text>
+                      <text x="102" y="99" class="chart-axis-text">-9h</text>
+                      <text x="200" y="99" class="chart-axis-text">Agora</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="expired-banner" id="pop-expired-banner" hidden>
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true">
+                    <path d="M9.1 2.9a1 1 0 0 1 1.8 0l7 13.2A1 1 0 0 1 17 17.5H3a1 1 0 0 1-.9-1.4l7-13.2zM10 7.5a.8.8 0 0 0-.8.8v3.6a.8.8 0 1 0 1.6 0V8.3a.8.8 0 0 0-.8-.8zm0 7.7a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                  </svg>
+                  <span id="pop-expired-text">Sua sessão no Claude expirou. Entre novamente para continuar atualizando.</span>
+                </div>
+
+                <button type="button" class="connect-claude-btn" id="pop-connect-btn">
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path d="M10 2a8 8 0 1 0 4.5 14.6.8.8 0 0 0-.9-1.3A6.4 6.4 0 1 1 16.4 10c0 .4.3.8.8.8s.8-.4.8-.8A8 8 0 0 0 10 2zm0 4.2a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zm0 6.8c-2 0-3.8.9-4.7 2.2a6.5 6.5 0 0 0 9.4 0c-.9-1.3-2.7-2.2-4.7-2.2z"/>
+                  </svg>
+                  <span id="pop-connect-text">Conectar Claude</span>
+                </button>
+
+                <hr class="popover-divider">
+
+                <label class="popover-login-toggle">
+                  <span id="pop-login-label">Iniciar no login</span>
+                  <input type="checkbox" switch id="pop-login-switch" checked>
+                </label>
+
+                <div class="popover-footer">
+                  <span>Claude Pro</span>
+                  <span class="connection-state">
+                    <span class="status-dot" id="pop-status-dot"></span>
+                    <span id="pop-status-text">Conectado</span>
+                  </span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section" id="ritmo">
+      <div class="section-shell">
+        <h2 class="section-heading">Antecipe o teto antes de interromper seu raciocínio</h2>
+
+        <div class="story-layout">
+          <div class="story-visual-sticky">
+            <div class="telemetry-instrument" id="story-instrument">
+              <div class="instrument-dial">
+                <svg viewBox="0 0 320 320" class="dial-svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="dial-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#34D399" id="dial-stop-start"/>
+                      <stop offset="100%" stop-color="#F08847" id="dial-stop-end"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="160" cy="160" r="126" class="dial-track"/>
+                  <circle cx="160" cy="160" r="126" class="dial-arc" id="story-dial-arc"/>
+                  <g class="dial-bars">
+                    <rect x="114" y="156" width="22" height="48" rx="11" class="dial-bar" id="story-bar-1"/>
+                    <rect x="149" y="116" width="22" height="88" rx="11" class="dial-bar" id="story-bar-2"/>
+                    <rect x="184" y="136" width="22" height="68" rx="11" class="dial-bar" id="story-bar-3"/>
+                  </g>
+                </svg>
+                <div class="dial-readout">
+                  <span class="dial-percent" id="story-dial-pct">34%</span>
+                  <span class="dial-caption" id="story-dial-caption">Sessão sob controle</span>
+                </div>
+              </div>
+
+              <div class="regression-panel">
+                <svg viewBox="0 0 320 110" class="regression-svg" aria-hidden="true">
+                  <line x1="16" y1="22" x2="304" y2="22" class="reg-limit-line"/>
+                  <line x1="16" y1="90" x2="304" y2="90" class="reg-base-line"/>
+                  <path d="M 16 84 C 60 80, 100 68, 148 56" class="reg-actual-line" id="story-reg-actual"/>
+                  <line x1="148" y1="56" x2="262" y2="22" class="reg-projected-line" id="story-reg-proj"/>
+                  <circle cx="148" cy="56" r="4.5" class="reg-now-dot" id="story-reg-dot"/>
+                  <circle cx="262" cy="22" r="4.5" class="reg-hit-dot" id="story-reg-hit"/>
+                </svg>
+                <p class="regression-label" id="story-reg-label">Projeção ativa somente quando a inclinação atinge 100% antes do reinício.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-steps">
+            <article class="story-step is-active" data-step="0">
+              <h3>Leitura contínua na barra superior</h3>
+              <p>O percentual da sua janela de cinco horas permanece visível ao lado do relógio do sistema, alternando cores automaticamente aos 70% e aos 90% sem exigir que você abra o navegador.</p>
+            </article>
+
+            <article class="story-step" data-step="1">
+              <h3>Regressão linear sobre o ritmo real</h3>
+              <p>A cada nova coleta, o motor calcula a inclinação dos pontos recentes dentro da janela ativa e estima em quanto tempo você atingirá 100% antes do próximo ciclo de reinício.</p>
+            </article>
+
+            <article class="story-step" data-step="2">
+              <h3>Notificações nativas em momentos críticos</h3>
+              <p>Ao cruzar 80% ou 95% na sessão ou na cota semanal, o macOS entrega um aviso discreto com som para que você decida entre resumir a conversa ou trocar de modelo.</p>
+            </article>
+
+            <article class="story-step" data-step="3">
+              <h3>Aviso imediato quando a janela zera</h3>
+              <p>Assim que a cota de cinco horas é liberada novamente, o percentual cai e o aplicativo notifica o retorno completo da capacidade para você retomar tarefas pesadas.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="architecture-section" id="arquitetura">
+      <div class="section-shell">
+        <h2 class="section-heading">Engenharia nativa pensada para privacidade e leveza</h2>
+
+        <div class="arch-tabs-container">
+          <div class="arch-tablist" role="tablist" aria-label="Pilares técnicos do Claude Usage">
+            <button type="button" role="tab" id="tab-webkit" aria-selected="true" aria-controls="panel-webkit" class="arch-tab is-active">Sessão via WebKit</button>
+            <button type="button" role="tab" id="tab-swiftdata" aria-selected="false" aria-controls="panel-swiftdata" class="arch-tab" tabindex="-1">Histórico SwiftData</button>
+            <button type="button" role="tab" id="tab-hotkey" aria-selected="false" aria-controls="panel-hotkey" class="arch-tab" tabindex="-1">Atalho global</button>
+            <button type="button" role="tab" id="tab-schedule" aria-selected="false" aria-controls="panel-schedule" class="arch-tab" tabindex="-1">Relógio exato</button>
+          </div>
+
+          <div class="arch-panels">
+            <div role="tabpanel" id="panel-webkit" aria-labelledby="tab-webkit" class="arch-panel">
+              <div class="arch-panel-grid">
+                <div class="arch-copy">
+                  <h3>Zero chaves de API e zero servidores intermediários</h3>
+                  <p>Você faz login diretamente na página oficial do Claude dentro de um WebKit isolado pelo App Sandbox. As consultas vão direto para o seu perfil na mesma origem, mantendo cookies protegidos no próprio Mac.</p>
+                  <ul class="arch-list">
+                    <li>Conexão direta com claude.ai sem proxy externo</li>
+                    <li>Detecção automática de sessão expirada em 401 ou 403</li>
+                    <li>Execução confinada no Sandbox do macOS</li>
+                  </ul>
+                </div>
+                <div class="arch-demo webkit-diagram">
+                  <div class="flow-node">
+                    <strong>Claude Usage</strong>
+                    <span>SwiftUI MenuBarExtra</span>
+                  </div>
+                  <div class="flow-wire" aria-hidden="true">
+                    <span class="flow-pulse"></span>
+                  </div>
+                  <div class="flow-node flow-node-center">
+                    <strong>WKWebView</strong>
+                    <span>Sandbox local</span>
+                  </div>
+                  <div class="flow-wire" aria-hidden="true">
+                    <span class="flow-pulse flow-pulse-delayed"></span>
+                  </div>
+                  <div class="flow-node">
+                    <strong>claude.ai</strong>
+                    <span>Sessão própria</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-swiftdata" aria-labelledby="tab-swiftdata" class="arch-panel" hidden>
+              <div class="arch-panel-grid">
+                <div class="arch-copy">
+                  <h3>Retenção local de sete dias com gráfico de 24 horas</h3>
+                  <p>Cada amostra coletada é gravada localmente em SwiftData e podada automaticamente após sete dias. Passe o cursor sobre os pontos do gráfico ao lado para inspecionar o histórico horário de sessão.</p>
+                  <ul class="arch-list">
+                    <li>Interpolação monotônica suave em Swift Charts</li>
+                    <li>Armazenamento persistente no dispositivo sem telemetria</li>
+                    <li>Alimentação contínua do algoritmo de projeção linear</li>
+                  </ul>
+                </div>
+                <div class="arch-demo history-inspector">
+                  <div class="inspector-readout">
+                    <span id="inspector-time">Hoje, 13:00</span>
+                    <strong id="inspector-val">42% de sessão</strong>
+                  </div>
+                  <svg viewBox="0 0 360 150" class="inspector-svg" id="inspector-svg" aria-label="Gráfico interativo de 24 horas">
+                    <line x1="16" y1="24" x2="344" y2="24" class="chart-grid-line"/>
+                    <line x1="16" y1="72" x2="344" y2="72" class="chart-grid-line chart-grid-dashed"/>
+                    <line x1="16" y1="120" x2="344" y2="120" class="chart-grid-line"/>
+                    <path d="M 16 112 C 56 106, 86 92, 126 96 C 164 100, 198 62, 236 52 C 276 42, 308 78, 344 74" class="inspector-line"/>
+                    <g id="inspector-points">
+                      <circle cx="16" cy="112" r="5" class="inspector-pt" data-time="Ontem, 15:00" data-val="8%" tabindex="0"/>
+                      <circle cx="70" cy="100" r="5" class="inspector-pt" data-time="Ontem, 19:00" data-val="21%" tabindex="0"/>
+                      <circle cx="126" cy="96" r="5" class="inspector-pt" data-time="Hoje, 00:00" data-val="25%" tabindex="0"/>
+                      <circle cx="182" cy="72" r="5" class="inspector-pt" data-time="Hoje, 05:00" data-val="50%" tabindex="0"/>
+                      <circle cx="236" cy="52" r="5" class="inspector-pt" data-time="Hoje, 09:00" data-val="71%" tabindex="0"/>
+                      <circle cx="290" cy="64" r="5" class="inspector-pt" data-time="Hoje, 11:00" data-val="58%" tabindex="0"/>
+                      <circle cx="344" cy="74" r="5.5" class="inspector-pt is-selected" data-time="Hoje, 13:00" data-val="42%" tabindex="0"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-hotkey" aria-labelledby="tab-hotkey" class="arch-panel" hidden>
+              <div class="arch-panel-grid">
+                <div class="arch-copy">
+                  <h3>Abra o painel de qualquer aplicativo com um toque</h3>
+                  <p>Construído com registro nativo Carbon HotKey, o atalho padrão abre e fecha o painel instantaneamente mesmo em tela cheia. Teste gravar uma combinação personalizada no simulador ao lado.</p>
+                  <ul class="arch-list">
+                    <li>Atalho padrão Control + Option + Command + U</li>
+                    <li>Exige modificador de segurança e cancela com Esc</li>
+                    <li>Alternância direta via status item do macOS</li>
+                  </ul>
+                </div>
+                <div class="arch-demo hotkey-recorder-demo">
+                  <div class="hotkey-display" id="hotkey-display" tabindex="0" role="button" aria-label="Clique para gravar novo atalho de teclado">
+                    <span class="hotkey-keys" id="hotkey-keys">⌃⌥⌘U</span>
+                    <span class="hotkey-hint" id="hotkey-hint">Clique aqui e pressione uma combinação com ⌃, ⌥ ou ⌘</span>
+                  </div>
+                  <div class="hotkey-modifiers">
+                    <label class="mod-toggle"><input type="checkbox" id="mod-ctrl" checked><span>⌃ Control</span></label>
+                    <label class="mod-toggle"><input type="checkbox" id="mod-opt" checked><span>⌥ Option</span></label>
+                    <label class="mod-toggle"><input type="checkbox" id="mod-cmd" checked><span>⌘ Command</span></label>
+                    <button type="button" class="hotkey-reset-btn" id="hotkey-reset-btn">Restaurar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-schedule" aria-labelledby="tab-schedule" class="arch-panel" hidden>
+              <div class="arch-panel-grid">
+                <div class="arch-copy">
+                  <h3>Contagem regressiva alinhada à fronteira exata do minuto</h3>
+                  <p>Em vez de acordar a CPU a cada segundo para atualizar textos como "4h 32min", o agendamento personalizado sincroniza o relógio do SwiftUI com o segundo exato da virada de minuto.</p>
+                  <ul class="arch-list">
+                    <li>Menos ativações de energia em segundo plano</li>
+                    <li>Intervalos de coleta configuráveis de 1 a 30 minutos</li>
+                    <li>Transições numéricas suaves em dígitos tabulares</li>
+                  </ul>
+                </div>
+                <div class="arch-demo schedule-timeline-demo">
+                  <div class="schedule-row">
+                    <span class="schedule-name">Polling comum (1 Hz)</span>
+                    <div class="tick-strip tick-strip-dense" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="schedule-row">
+                    <span class="schedule-name">CountdownSchedule</span>
+                    <div class="tick-strip tick-strip-aligned" aria-hidden="true">
+                      <span class="aligned-pulse"></span>
+                      <span class="aligned-pulse aligned-delay"></span>
+                    </div>
+                  </div>
+                  <p class="schedule-caption">Apenas um despertar na troca de minuto para atualizar a contagem regressiva sem desperdício de bateria.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-grid-section">
+      <div class="section-shell">
+        <h2 class="section-heading">Feito sob medida para a rotina no Mac</h2>
+
+        <div class="spotlight-grid" id="spotlight-grid">
+          <article class="spotlight-cell">
+            <h3>Português e Inglês em tempo real</h3>
+            <p>Alterne entre Sistema, Português (Brasil) e English dentro dos Ajustes com atualização imediata de textos, contagens e formatos de hora sem reiniciar o app.</p>
+          </article>
+
+          <article class="spotlight-cell">
+            <h3>Menu contextual no clique direito</h3>
+            <p>Clique com o botão direito na barra de menus para forçar uma coleta manual, abrir os Ajustes com ⌘,, reconectar sua conta ou encerrar o aplicativo.</p>
+          </article>
+
+          <article class="spotlight-cell">
+            <h3>Frequência ajustável ao seu fluxo</h3>
+            <p>Escolha intervalos automáticos de 1, 2, 5, 10, 15 ou 30 minutos e ative ou oculte o percentual numérico diretamente ao lado do ícone de barras.</p>
+          </article>
+
+          <article class="spotlight-cell">
+            <h3>Zero poluição visual no Dock</h3>
+            <p>Configurado como utilitário puro de barra de menus com opção nativa de iniciar junto com o login, mantendo seu alternador de janelas completamente livre.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="perguntas">
+      <div class="section-shell faq-shell">
+        <h2 class="section-heading">Perguntas frequentes</h2>
+
+        <div class="faq-list">
+          <details name="claude-faq" open>
+            <summary>Preciso gerar uma chave de API da Anthropic para usar o app?</summary>
+            <div class="faq-answer">
+              <p>Não. O Claude Usage lê os mesmos endpoints de utilização da sua sessão ativa no claude.ai por meio de um WebKit local embutido no aplicativo, funcionando perfeitamente com planos pessoais como o Claude Pro.</p>
+            </div>
+          </details>
+
+          <details name="claude-faq">
+            <summary>Meus dados de login ou histórico saem do meu computador?</summary>
+            <div class="faq-answer">
+              <p>Não. Todo o tráfego de rede acontece diretamente entre o seu Mac e os servidores do Claude em modo Sandbox, e o histórico de sete dias permanece armazenado exclusivamente no banco local SwiftData.</p>
+            </div>
+          </details>
+
+          <details name="claude-faq">
+            <summary>Como funciona a previsão de quando vou atingir o limite?</summary>
+            <div class="faq-answer">
+              <p>O aplicativo aplica regressão linear por mínimos quadrados sobre suas amostras recentes dentro da janela ativa. A estimativa aparece somente quando há ritmo crescente suficiente e o limite deve ocorrer antes do reinício programado.</p>
+            </div>
+          </details>
+
+          <details name="claude-faq">
+            <summary>Qual versão do macOS é necessária para compilar e executar?</summary>
+            <div class="faq-answer">
+              <p>O projeto utiliza recursos modernos de SwiftUI, Liquid Glass, Swift Charts e SwiftData construídos com o Xcode 27.2 para macOS 27.2 ou superior.</p>
+            </div>
+          </details>
+
+          <details name="claude-faq">
+            <summary>Posso usar um atalho diferente de ⌃⌥⌘U?</summary>
+            <div class="faq-answer">
+              <p>Sim. Nos Ajustes do aplicativo há um gravador nativo de atalho que aceita qualquer tecla combinada com Control, Option ou Command, além de permitir desativar o atalho global quando preferir.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-cta-section">
+      <div class="section-shell closing-shell">
+        <h2 class="closing-heading">Leve clareza em tempo real para cada sessão no Claude</h2>
+        <p class="closing-copy">Código aberto em Swift nativo, sem dependências externas e pronto para rodar na sua barra de menus.</p>
+        <div class="closing-action">
+          <button type="button" class="cta-primary" commandfor="download-dialog" command="show-modal">Baixar para macOS</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/app-icon.svg" alt="" width="22" height="22">
+        <span>Claude Usage</span>
+      </div>
+      <p class="footer-credit">Desenvolvido por Eric Freitas Sampaio em SwiftUI nativo para macOS.</p>
+    </div>
+  </footer>
+
+  <dialog id="download-dialog" class="download-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <div class="dialog-title-group">
+          <img src="./assets/app-icon.svg" alt="" width="40" height="40">
+          <div>
+            <h3 id="dialog-title">Instalar e compilar o Claude Usage</h3>
+            <p>Projeto nativo SwiftUI com Xcode 27.2 e zero dependências externas.</p>
+          </div>
+        </div>
+        <button type="button" class="dialog-close-btn" commandfor="download-dialog" command="close" aria-label="Fechar janela">✕</button>
+      </div>
+
+      <ol class="dialog-steps">
+        <li>Abra o projeto <code>ClaudeUsageTracker.xcodeproj</code> diretamente no Xcode.</li>
+        <li>Selecione o esquema <code>ClaudeUsageTracker</code> para Meu Mac e pressione <strong>⌘R</strong>.</li>
+        <li>Clique no ícone da barra de menus e conecte sua conta em <strong>Conectar Claude</strong>.</li>
+      </ol>
+
+      <div class="command-copy-box">
+        <code id="xcode-command">open ClaudeUsageTracker.xcodeproj</code>
+        <button type="button" class="copy-cmd-btn" id="copy-cmd-btn">Copiar comando</button>
+      </div>
+      <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+    </div>
+  </dialog>
+</body>
+</html>

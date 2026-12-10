@@ -9,20 +9,20 @@ enum UsageAlert: Equatable {
     var title: String {
         switch self {
         case .sessionThreshold, .sessionReset:
-            "Sessão atual"
+            L10n.string("Sessão atual")
         case .weeklyThreshold:
-            "Limite semanal"
+            L10n.string("Limite semanal")
         }
     }
 
     var body: String {
         switch self {
         case let .sessionThreshold(value):
-            "Você já usou \(value)% da sessão atual."
+            L10n.format("Você já usou %lld%% da sessão atual.", value)
         case let .weeklyThreshold(value):
-            "Você já usou \(value)% do limite semanal."
+            L10n.format("Você já usou %lld%% do limite semanal.", value)
         case .sessionReset:
-            "A sessão foi reiniciada. Seu limite está disponível novamente."
+            L10n.string("A sessão foi reiniciada. Seu limite está disponível novamente.")
         }
     }
 
