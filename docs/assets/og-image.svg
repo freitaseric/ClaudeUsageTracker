@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="og-bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B13"/>
+      <stop offset="55%" stop-color="#0D1628"/>
+      <stop offset="100%" stop-color="#141322"/>
+    </linearGradient>
+    <radialGradient id="og-cobalt" cx="20%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#4F75FF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#4F75FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="og-spark" cx="82%" cy="76%" r="54%">
+      <stop offset="0%" stop-color="#F08847" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#F08847" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="og-arc" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="55%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#F08847"/>
+    </linearGradient>
+    <linearGradient id="og-chart-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F08847" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#F08847" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#og-bg)"/>
+  <rect width="1200" height="630" fill="url(#og-cobalt)"/>
+  <rect width="1200" height="630" fill="url(#og-spark)"/>
+
+  <!-- Left: Icon + Title + Subtitle -->
+  <g transform="translate(86, 128)">
+    <rect x="0" y="0" width="96" height="96" rx="24" fill="#0F172A" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2"/>
+    <path d="M 28 69 A 28 28 0 1 1 68 69" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 28 69 A 28 28 0 1 1 73 37" stroke="url(#og-arc)" stroke-width="6.5" stroke-linecap="round"/>
+    <circle cx="73" cy="37" r="2.2" fill="#FFFDF9"/>
+    <rect x="35" y="52" width="6" height="10" rx="3" fill="#F8FAFC" fill-opacity="0.75"/>
+    <rect x="45" y="45" width="6" height="17" rx="3" fill="#F8FAFC"/>
+    <rect x="55" y="49" width="6" height="13" rx="3" fill="#F08847"/>
+
+    <text x="0" y="168" fill="#F3F6FC" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="60" font-weight="800" letter-spacing="-2">Claude Usage</text>
+    <text x="0" y="226" fill="#F3F6FC" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="60" font-weight="800" letter-spacing="-2">Tracker</text>
+
+    <text x="0" y="286" fill="#94A3B8" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="500">Monitor nativo na barra de menus do macOS.</text>
+    <text x="0" y="322" fill="#94A3B8" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="500">Limites de 5h, cota semanal e projeção linear.</text>
+
+    <text x="0" y="388" fill="#F08847" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="21" font-weight="600">freitaseric.github.io/ClaudeUsageTracker</text>
+  </g>
+
+  <!-- Right: Stylized Liquid Glass Popover Preview -->
+  <g transform="translate(756, 86)">
+    <rect x="0" y="0" width="356" height="458" rx="26" fill="#111928" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+
+    <text x="28" y="48" fill="#F3F6FC" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="700">Claude Usage</text>
+    <line x1="28" y1="68" x2="328" y2="68" stroke="#FFFFFF" stroke-opacity="0.1"/>
+
+    <text x="28" y="110" fill="#F3F6FC" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="600">Sessão atual</text>
+    <text x="328" y="110" text-anchor="end" fill="#34D399" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="800">42%</text>
+    <rect x="28" y="124" width="300" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.12"/>
+    <rect x="28" y="124" width="126" height="9" rx="4.5" fill="#34D399"/>
+    <text x="28" y="156" fill="#94A3B8" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15">Reinicia em 3h 18min</text>
+
+    <text x="28" y="206" fill="#F3F6FC" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="600">Esta semana</text>
+    <text x="328" y="206" text-anchor="end" fill="#F59E0B" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="800">74%</text>
+    <rect x="28" y="220" width="300" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.12"/>
+    <rect x="28" y="220" width="222" height="9" rx="4.5" fill="#F59E0B"/>
+    <text x="28" y="252" fill="#94A3B8" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15">No ritmo atual, atinge o limite em ~1h 12min</text>
+
+    <!-- 24h Chart -->
+    <path d="M 28 360 C 78 352, 118 320, 168 328 C 218 336, 268 292, 328 298 L 328 378 L 28 378 Z" fill="url(#og-chart-area)"/>
+    <path d="M 28 360 C 78 352, 118 320, 168 328 C 218 336, 268 292, 328 298" stroke="#F08847" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="328" cy="298" r="5" fill="#F08847"/>
+
+    <rect x="28" y="400" width="300" height="36" rx="10" fill="#4F75FF"/>
+    <text x="178" y="424" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="600">Conectar Claude</text>
+  </g>
+</svg>

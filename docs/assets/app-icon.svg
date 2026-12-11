@@ -1,33 +1,77 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="squircle-bg" x1="64" y1="36" x2="448" y2="476" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#E59876"/>
-      <stop offset="48%" stop-color="#C86843"/>
-      <stop offset="100%" stop-color="#A64622"/>
+    <clipPath id="squircle-clip">
+      <rect x="28" y="28" width="456" height="456" rx="108"/>
+    </clipPath>
+
+    <linearGradient id="obsidian-base" x1="52" y1="28" x2="460" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17223B"/>
+      <stop offset="52%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#060912"/>
     </linearGradient>
-    <radialGradient id="squircle-highlight" cx="50%" cy="18%" r="72%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+
+    <radialGradient id="ambient-cobalt" cx="22%" cy="18%" r="58%">
+      <stop offset="0%" stop-color="#4F75FF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#4F75FF" stop-opacity="0"/>
     </radialGradient>
-    <filter id="arc-shadow" x="15%" y="15%" width="70%" height="70%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#5B1F0B" flood-opacity="0.28"/>
+
+    <radialGradient id="ambient-spark" cx="80%" cy="76%" r="56%">
+      <stop offset="0%" stop-color="#F08847" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#F08847" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="glass-sheen" x1="256" y1="28" x2="256" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="bevel-stroke" x1="90" y1="28" x2="420" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#F08847" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <linearGradient id="telemetry-arc-grad" x1="157" y1="359" x2="383" y2="201" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="54%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#F08847"/>
+    </linearGradient>
+
+    <linearGradient id="spark-grad" x1="230" y1="168" x2="282" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#F6B284"/>
+    </linearGradient>
+
+    <filter id="arc-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#F08847" flood-opacity="0.34"/>
     </filter>
   </defs>
-  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#squircle-bg)"/>
-  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#squircle-highlight)"/>
-  <rect x="30" y="30" width="452" height="452" rx="106" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="3"/>
 
-  <!-- Background muted track arc -->
-  <path d="M 164 338 A 128 128 0 1 1 348 338" stroke="#FBF7F2" stroke-opacity="0.26" stroke-width="34" stroke-linecap="round"/>
+  <g clip-path="url(#squircle-clip)">
+    <rect x="28" y="28" width="456" height="456" fill="url(#obsidian-base)"/>
+    <rect x="28" y="28" width="456" height="456" fill="url(#ambient-cobalt)"/>
+    <rect x="28" y="28" width="456" height="456" fill="url(#ambient-spark)"/>
+    <ellipse cx="256" cy="96" rx="220" ry="118" fill="url(#glass-sheen)"/>
+  </g>
 
-  <!-- Active ~70% cream gauge arc -->
-  <path d="M 164 338 A 128 128 0 1 1 368 194" stroke="#FCF8F3" stroke-width="34" stroke-linecap="round" filter="url(#arc-shadow)"/>
+  <!-- Crisp Liquid Glass border -->
+  <rect x="29.5" y="29.5" width="453" height="453" rx="106.5" stroke="url(#bevel-stroke)" stroke-width="3"/>
 
-  <!-- Tip dot inside arc end -->
-  <circle cx="368" cy="194" r="9.5" fill="#D56C43"/>
+  <!-- 270 deg telemetry track -->
+  <path d="M 157 359 A 140 140 0 1 1 355 359" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="30" stroke-linecap="round"/>
 
-  <!-- Three rounded vertical bars inside gauge -->
-  <rect x="188" y="264" width="28" height="60" rx="14" fill="#FCF8F3"/>
-  <rect x="242" y="216" width="28" height="108" rx="14" fill="#FCF8F3"/>
-  <rect x="296" y="242" width="28" height="82" rx="14" fill="#FCF8F3"/>
+  <!-- Active usage arc (~74%) -->
+  <path d="M 157 359 A 140 140 0 1 1 382.9 200.8" stroke="url(#telemetry-arc-grad)" stroke-width="30" stroke-linecap="round" filter="url(#arc-glow)"/>
+
+  <!-- Luminous indicator tip -->
+  <circle cx="382.9" cy="200.8" r="15" fill="#F08847" fill-opacity="0.32"/>
+  <circle cx="382.9" cy="200.8" r="7.5" fill="#FFFDF9"/>
+
+  <!-- Center 4-point spark -->
+  <path d="M 256 164 L 263.5 186.5 L 286 194 L 263.5 201.5 L 256 224 L 248.5 201.5 L 226 194 L 248.5 186.5 Z" fill="url(#spark-grad)"/>
+
+  <!-- Three vertical usage bars -->
+  <rect x="192" y="276" width="30" height="46" rx="15" fill="#F8FAFC" fill-opacity="0.72"/>
+  <rect x="241" y="244" width="30" height="78" rx="15" fill="#F8FAFC"/>
+  <rect x="290" y="260" width="30" height="62" rx="15" fill="#F08847"/>
 </svg>

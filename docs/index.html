@@ -5,15 +5,135 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="text-scale" content="scale">
-  <title>Claude Usage para macOS</title>
-  <meta name="description" content="Monitore janelas de cinco horas e limites semanais do Claude direto na barra de menus do macOS, com projeção por regressão linear e alertas nativos.">
-  <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg">
+  <title>Claude Usage Tracker para macOS | Monitor de limite do Claude na barra de menus</title>
+  <meta name="description" content="Monitore limites de cinco horas e semanais do Claude direto na barra de menus do macOS, com projeção por regressão linear, histórico em SwiftData e alertas nativos.">
+  <meta name="author" content="Eric Freitas Sampaio">
+  <meta name="application-name" content="Claude Usage Tracker">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F6FB">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070B13">
+  <link rel="canonical" href="https://freitaseric.github.io/ClaudeUsageTracker/">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Claude Usage Tracker">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://freitaseric.github.io/ClaudeUsageTracker/">
+  <meta property="og:title" content="Claude Usage Tracker para macOS | Monitor de limite do Claude na barra de menus">
+  <meta property="og:description" content="Acompanhe janelas de cinco horas e cota semanal do Claude na barra de menus do Mac, com regressão linear, gráfico de 24h, notificações e instalação via Homebrew.">
+  <meta property="og:image" content="https://freitaseric.github.io/ClaudeUsageTracker/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Interface Liquid Glass do Claude Usage Tracker na barra de menus do macOS">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Usage Tracker para macOS">
+  <meta name="twitter:description" content="Monitore limites de 5h e semanais do Claude na barra de menus do macOS com projeção linear e alertas nativos. Open source sob licença MIT.">
+  <meta name="twitter:image" content="https://freitaseric.github.io/ClaudeUsageTracker/assets/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Claude Usage Tracker",
+        "alternateName": "Claude Usage",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS",
+        "softwareVersion": "1.0.1",
+        "url": "https://freitaseric.github.io/ClaudeUsageTracker/",
+        "downloadUrl": "https://github.com/freitaseric/ClaudeUsageTracker/releases/download/v1.0.1/ClaudeUsageTracker-1.0.1.zip",
+        "codeRepository": "https://github.com/freitaseric/ClaudeUsageTracker",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "inLanguage": ["pt-BR", "en"],
+        "description": "Utilitário nativo em SwiftUI para barra de menus do macOS que monitora limites de cinco horas e semanais do Claude diretamente pela sessão local, com projeção por regressão linear, histórico em SwiftData e alertas nativos.",
+        "image": "https://freitaseric.github.io/ClaudeUsageTracker/assets/og-image.png",
+        "author": {
+          "@type": "Person",
+          "name": "Eric Freitas Sampaio",
+          "url": "https://github.com/freitaseric"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Percentual da janela de cinco horas na barra de menus do macOS",
+          "Previsão de limite por regressão linear",
+          "Histórico local de sete dias com gráfico de 24 horas em SwiftData",
+          "Notificações nativas em 80%, 95% e reinício de sessão",
+          "Atalho global configurável e localização em português e inglês"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Preciso gerar uma chave de API da Anthropic para usar o app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não. O Claude Usage lê os mesmos endpoints de utilização da sua sessão ativa no claude.ai por meio de um WebKit local embutido no aplicativo, funcionando perfeitamente com planos pessoais como o Claude Pro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Meus dados de login ou histórico saem do meu computador?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não. Todo o tráfego de rede acontece diretamente entre o seu Mac e o claude.ai em modo Sandbox, os cookies de sessão ficam guardados no Keychain do macOS e o histórico de sete dias permanece apenas no SwiftData local, sem telemetria."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Por que o macOS exibe aviso de aplicativo não notarizado?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O aplicativo usa assinatura ad-hoc e não é notarizado pela Apple. A instalação via Homebrew Cask remove automaticamente o atributo de quarentena para liberar a abertura, ou você pode revisar o código e compilar direto no seu Mac com ./install.sh."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como funciona a previsão de quando vou atingir o limite?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O aplicativo aplica regressão linear por mínimos quadrados sobre suas amostras recentes dentro da janela ativa. A estimativa aparece somente quando há ritmo crescente suficiente e o limite deve ocorrer antes do reinício programado."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Qual versão do macOS é necessária para compilar e executar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O projeto utiliza recursos modernos de SwiftUI, Liquid Glass, Swift Charts e SwiftData construídos com o Xcode 27.2 para macOS 27.2 ou superior."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Posso usar um atalho diferente de ⌃⌥⌘U?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. Nos Ajustes do aplicativo há um gravador nativo de atalho que aceita qualquer tecla combinada com Control, Option ou Command, além de permitir desativar o atalho global quando preferir."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <script defer crossorigin="anonymous" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
-  <script defer src="./app.js?v=3"></script>
+  <script defer src="./app.js?v=4"></script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"></div>
@@ -21,7 +141,7 @@
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <a href="#top" class="brand-lockup" aria-label="Claude Usage, início">
-        <img src="./assets/app-icon.svg" alt="" width="30" height="30" class="brand-icon">
+        <img src="./assets/app-icon.svg?v=4" alt="" width="30" height="30" class="brand-icon">
         <span class="brand-name">Claude Usage</span>
       </a>
 
@@ -90,7 +210,7 @@
 
       <div class="macos-stage-shell">
         <div class="macos-desktop" id="macos-desktop">
-          <img src="./assets/macos-wallpaper.svg" alt="" class="desktop-wallpaper" aria-hidden="true">
+          <img src="./assets/macos-wallpaper.svg" alt="" class="desktop-wallpaper" aria-hidden="true" fetchpriority="high">
 
           <div class="macos-menubar">
             <div class="menubar-left">
@@ -126,7 +246,7 @@
           </div>
 
           <div class="macos-toast" id="macos-toast" role="status" aria-live="polite" hidden>
-            <img src="./assets/app-icon.svg" alt="" width="34" height="34" class="toast-icon">
+            <img src="./assets/app-icon.svg?v=4" alt="" width="34" height="34" class="toast-icon">
             <div class="toast-body">
               <strong id="toast-title">Limite em 80%</strong>
               <span id="toast-message">A sessão atual atingiu 80% de utilização.</span>
@@ -626,7 +746,7 @@
       <div class="footer-grid">
         <div class="footer-brand-col">
           <a href="#top" class="footer-brand" aria-label="Claude Usage, voltar ao início">
-            <img src="./assets/app-icon.svg" alt="" width="40" height="40">
+            <img src="./assets/app-icon.svg?v=4" alt="" width="40" height="40">
             <span class="footer-brand-title">Claude Usage</span>
           </a>
 
