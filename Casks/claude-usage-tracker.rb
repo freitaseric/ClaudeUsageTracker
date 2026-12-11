@@ -1,6 +1,6 @@
 cask "claude-usage-tracker" do
-  version "1.0"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  version "1.0.1"
+  sha256 "411e7df3ace4c8050803dfa7cc9e645ff04551dc70a2b7d2b5b0184bb39a8dd9"
 
   url "https://github.com/freitaseric/ClaudeUsageTracker/releases/download/v#{version}/ClaudeUsageTracker-#{version}.zip"
   name "Claude Usage Tracker"
