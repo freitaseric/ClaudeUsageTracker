@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=3">
   <script defer crossorigin="anonymous" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
-  <script defer src="./app.js"></script>
+  <script defer src="./app.js?v=3"></script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"></div>
@@ -575,7 +575,14 @@
           <details name="claude-faq">
             <summary>Meus dados de login ou histórico saem do meu computador?</summary>
             <div class="faq-answer">
-              <p>Não. Todo o tráfego de rede acontece diretamente entre o seu Mac e os servidores do Claude em modo Sandbox, e o histórico de sete dias permanece armazenado exclusivamente no banco local SwiftData.</p>
+              <p>Não. Todo o tráfego de rede acontece diretamente entre o seu Mac e o claude.ai em modo Sandbox, os cookies de sessão ficam guardados no Keychain do macOS e o histórico de sete dias permanece apenas no SwiftData local, sem telemetria.</p>
+            </div>
+          </details>
+
+          <details name="claude-faq">
+            <summary>Por que o macOS exibe aviso de aplicativo não notarizado?</summary>
+            <div class="faq-answer">
+              <p>O aplicativo usa assinatura ad-hoc e não é notarizado pela Apple. A instalação via Homebrew Cask remove automaticamente o atributo de quarentena para liberar a abertura, ou você pode revisar o código e compilar direto no seu Mac com ./install.sh.</p>
             </div>
           </details>
 
@@ -606,7 +613,7 @@
     <section class="closing-cta-section">
       <div class="section-shell closing-shell">
         <h2 class="closing-heading">Leve clareza em tempo real para cada sessão no Claude</h2>
-        <p class="closing-copy">Código aberto em Swift nativo, sem dependências externas e pronto para rodar na sua barra de menus.</p>
+        <p class="closing-copy">Código aberto sob licença MIT em Swift nativo, pronto para instalar via Homebrew, release v1.0.1 ou compilação direta.</p>
         <div class="closing-action">
           <button type="button" class="cta-primary" commandfor="download-dialog" command="show-modal">Baixar para macOS</button>
         </div>
@@ -614,13 +621,70 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="site-footer">
     <div class="footer-inner">
-      <div class="footer-brand">
-        <img src="./assets/app-icon.svg" alt="" width="22" height="22">
-        <span>Claude Usage</span>
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#top" class="footer-brand" aria-label="Claude Usage, voltar ao início">
+            <img src="./assets/app-icon.svg" alt="" width="40" height="40">
+            <span class="footer-brand-title">Claude Usage</span>
+          </a>
+
+          <p class="footer-summary">Utilitário nativo de barra de menus para acompanhar limites de cinco horas e semanais do Claude direto no macOS.</p>
+
+          <div class="footer-quick-cmd">
+            <code id="footer-brew-cmd">brew install --cask claude-usage-tracker</code>
+            <button type="button" class="footer-copy-btn" data-copy-target="footer-brew-cmd" data-copy-label="Copiar">Copiar</button>
+          </div>
+          <span class="footer-copy-status" id="footer-copy-status" aria-live="polite"></span>
+        </div>
+
+        <div class="footer-nav-cols">
+          <nav class="footer-col" aria-label="Explorar recursos">
+            <h3 class="footer-col-title">Explorar</h3>
+            <ul class="footer-nav-list">
+              <li><a href="#simulador" class="footer-link">Simulador</a></li>
+              <li><a href="#ritmo" class="footer-link">Ritmo de uso</a></li>
+              <li><a href="#arquitetura" class="footer-link">Arquitetura</a></li>
+              <li><a href="#perguntas" class="footer-link">Perguntas</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="Métodos de instalação">
+            <h3 class="footer-col-title">Instalação</h3>
+            <ul class="footer-nav-list">
+              <li><button type="button" class="footer-link footer-link-btn" data-open-install="homebrew">Homebrew Cask</button></li>
+              <li><a href="https://github.com/freitaseric/ClaudeUsageTracker/releases/download/v1.0.1/ClaudeUsageTracker-1.0.1.zip" class="footer-link" target="_blank" rel="noopener noreferrer">Release v1.0.1<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+              <li><button type="button" class="footer-link footer-link-btn" data-open-install="source">Código-fonte</button></li>
+              <li><a href="https://github.com/freitaseric/ClaudeUsageTracker/releases" class="footer-link" target="_blank" rel="noopener noreferrer">Todas as releases<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="Projeto aberto no GitHub">
+            <h3 class="footer-col-title">Projeto</h3>
+            <ul class="footer-nav-list">
+              <li><a href="https://github.com/freitaseric/ClaudeUsageTracker" class="footer-link" target="_blank" rel="noopener noreferrer">Repositório GitHub<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/freitaseric/ClaudeUsageTracker/blob/main/CONTRIBUTING.md" class="footer-link" target="_blank" rel="noopener noreferrer">Contribuir<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/freitaseric/ClaudeUsageTracker/blob/main/SECURITY.md" class="footer-link" target="_blank" rel="noopener noreferrer">Segurança<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/freitaseric/ClaudeUsageTracker/blob/main/LICENSE" class="footer-link" target="_blank" rel="noopener noreferrer">Licença MIT<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+            </ul>
+          </nav>
+        </div>
       </div>
-      <p class="footer-credit">Desenvolvido por Eric Freitas Sampaio em SwiftUI nativo para macOS.</p>
+
+      <div class="footer-wordmark" aria-hidden="true">Claude Usage</div>
+
+      <div class="footer-bottom">
+        <div class="footer-legal">
+          <p class="footer-copyright">© 2026 Eric Freitas Sampaio. Código aberto sob licença MIT.</p>
+          <p class="footer-disclaimer">Projeto independente e não oficial, sem vínculo com a Anthropic. Claude é marca da Anthropic.</p>
+        </div>
+
+        <a href="#top" class="footer-back-top">
+          <span>Voltar ao topo</span>
+          <span class="top-arrow" aria-hidden="true">↑</span>
+        </a>
+      </div>
     </div>
   </footer>
 
@@ -630,23 +694,70 @@
         <div class="dialog-title-group">
           <img src="./assets/app-icon.svg" alt="" width="40" height="40">
           <div>
-            <h3 id="dialog-title">Instalar e compilar o Claude Usage</h3>
-            <p>Projeto nativo SwiftUI com Xcode 27.2 e zero dependências externas.</p>
+            <h3 id="dialog-title">Instalar o Claude Usage</h3>
+            <p>Versão 1.0.1 para macOS, código aberto sob licença MIT.</p>
           </div>
         </div>
         <button type="button" class="dialog-close-btn" commandfor="download-dialog" command="close" aria-label="Fechar janela">✕</button>
       </div>
 
-      <ol class="dialog-steps">
-        <li>Abra o projeto <code>ClaudeUsageTracker.xcodeproj</code> diretamente no Xcode.</li>
-        <li>Selecione o esquema <code>ClaudeUsageTracker</code> para Meu Mac e pressione <strong>⌘R</strong>.</li>
-        <li>Clique no ícone da barra de menus e conecte sua conta em <strong>Conectar Claude</strong>.</li>
-      </ol>
+      <fieldset class="segmented-control install-method-picker" aria-label="Método de instalação">
+        <legend class="visually-hidden">Método de instalação</legend>
+        <label>
+          <input type="radio" name="install-method" value="homebrew" checked>
+          <span>Homebrew</span>
+        </label>
+        <label>
+          <input type="radio" name="install-method" value="release">
+          <span>Download v1.0.1</span>
+        </label>
+        <label>
+          <input type="radio" name="install-method" value="source">
+          <span>Código-fonte</span>
+        </label>
+      </fieldset>
 
-      <div class="command-copy-box">
-        <code id="xcode-command">open ClaudeUsageTracker.xcodeproj</code>
-        <button type="button" class="copy-cmd-btn" id="copy-cmd-btn">Copiar comando</button>
+      <div class="install-panel" data-install-panel="homebrew">
+        <ol class="dialog-steps">
+          <li>Adicione o repositório como tap e instale o cask pelo Terminal.</li>
+          <li>Clique no ícone da barra de menus e entre com sua conta em <strong>Conectar Claude</strong>.</li>
+        </ol>
+
+        <div class="command-copy-box">
+          <code id="brew-command">brew tap freitaseric/claudeusagetracker https://github.com/freitaseric/ClaudeUsageTracker &amp;&amp;
+brew install --cask claude-usage-tracker</code>
+          <button type="button" class="copy-cmd-btn" data-copy-target="brew-command">Copiar comando</button>
+        </div>
+
+        <p class="dialog-note">O app utiliza assinatura ad-hoc e não é notarizado pela Apple. O cask remove o atributo de quarentena na instalação para que o Gatekeeper não bloqueie a abertura.</p>
       </div>
+
+      <div class="install-panel" data-install-panel="release" hidden>
+        <ol class="dialog-steps">
+          <li>Baixe o arquivo compactado da versão 1.0.1 e mova <code>ClaudeUsageTracker.app</code> para Aplicativos.</li>
+          <li>Por não possuir notarização da Apple, use o menu de contexto Abrir ou remova a quarentena na primeira execução.</li>
+        </ol>
+
+        <div class="release-actions">
+          <a href="https://github.com/freitaseric/ClaudeUsageTracker/releases/download/v1.0.1/ClaudeUsageTracker-1.0.1.zip" class="cta-primary release-download-link" target="_blank" rel="noopener noreferrer">Baixar ClaudeUsageTracker-1.0.1.zip</a>
+          <a href="https://github.com/freitaseric/ClaudeUsageTracker/releases" class="release-all-link" target="_blank" rel="noopener noreferrer">Ver todas as releases no GitHub</a>
+        </div>
+      </div>
+
+      <div class="install-panel" data-install-panel="source" hidden>
+        <ol class="dialog-steps">
+          <li>Clone o repositório e execute <code>./install.sh</code> para compilar em Release, instalar em <code>/Applications</code> e abrir o app.</li>
+          <li>Se preferir, abra <code>ClaudeUsageTracker.xcodeproj</code> no Xcode 27.2 e pressione <strong>⌘R</strong>.</li>
+        </ol>
+
+        <div class="command-copy-box">
+          <code id="source-command">git clone https://github.com/freitaseric/ClaudeUsageTracker.git &amp;&amp;
+cd ClaudeUsageTracker &amp;&amp;
+./install.sh</code>
+          <button type="button" class="copy-cmd-btn" data-copy-target="source-command">Copiar comando</button>
+        </div>
+      </div>
+
       <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
     </div>
   </dialog>

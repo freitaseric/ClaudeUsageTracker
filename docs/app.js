@@ -62,7 +62,11 @@
       }
 
       if (document.startViewTransition && !prefersReducedMotion()) {
-        document.startViewTransition(() => applyTheme(mode));
+        document.documentElement.classList.add('is-theme-transitioning');
+        const vt = document.startViewTransition(() => applyTheme(mode));
+        vt.finished.finally(() => {
+          document.documentElement.classList.remove('is-theme-transitioning');
+        });
       } else {
         applyTheme(mode);
       }
@@ -759,17 +763,73 @@
     }
   }
 
-  const copyBtn = document.getElementById('copy-cmd-btn');
-  const xcodeCmd = document.getElementById('xcode-command');
   const copyFeedback = document.getElementById('copy-feedback');
-  if (copyBtn && xcodeCmd && copyFeedback) {
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(xcodeCmd.textContent || '');
-        copyFeedback.textContent = 'Comando copiado para a área de transferência.';
-      } catch (_) {
-        copyFeedback.textContent = 'Selecione o comando acima e pressione ⌘C.';
+  const footerCopyStatus = document.getElementById('footer-copy-status');
+  const installMethodRadios = document.querySelectorAll('input[name="install-method"]');
+  const installPanels = document.querySelectorAll('[data-install-panel]');
+
+  const switchInstallMethod = (method) => {
+    installPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.installPanel !== method;
+    });
+    if (copyFeedback) copyFeedback.textContent = '';
+  };
+
+  const initialMethod = document.querySelector('input[name="install-method"]:checked')?.value || 'homebrew';
+  switchInstallMethod(initialMethod);
+
+  installMethodRadios.forEach((radio) => {
+    radio.addEventListener('change', (e) => {
+      switchInstallMethod(e.target.value);
+    });
+  });
+
+  document.querySelectorAll('[data-open-install]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const method = trigger.dataset.openInstall;
+      const targetRadio = document.querySelector(`input[name="install-method"][value="${method}"]`);
+      if (targetRadio) {
+        targetRadio.checked = true;
+        switchInstallMethod(method);
       }
+      if (downloadDialog && typeof downloadDialog.showModal === 'function') {
+        downloadDialog.showModal();
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const targetId = btn.dataset.copyTarget;
+      const codeEl = targetId ? document.getElementById(targetId) : null;
+      if (!codeEl) return;
+      const isFooterBtn = targetId === 'footer-brew-cmd';
+      const statusEl = isFooterBtn ? footerCopyStatus : copyFeedback;
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent || '');
+        if (btn.dataset.copyLabel) {
+          btn.textContent = 'Copiado';
+          btn.classList.add('is-copied');
+          window.setTimeout(() => {
+            btn.textContent = btn.dataset.copyLabel;
+            btn.classList.remove('is-copied');
+          }, 2000);
+        }
+        if (statusEl) statusEl.textContent = 'Comando copiado para a área de transferência.';
+      } catch (_) {
+        if (statusEl) statusEl.textContent = 'Selecione o comando acima e pressione ⌘C.';
+      }
+    });
+  });
+
+  const siteFooter = document.getElementById('site-footer');
+  const footerWordmark = siteFooter?.querySelector('.footer-wordmark');
+  if (siteFooter && footerWordmark) {
+    siteFooter.addEventListener('pointermove', (e) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const rect = footerWordmark.getBoundingClientRect();
+      footerWordmark.style.setProperty('--fspot-x', `${e.clientX - rect.left}px`);
+      footerWordmark.style.setProperty('--fspot-y', `${e.clientY - rect.top}px`);
     });
   }
 
